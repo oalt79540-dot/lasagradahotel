@@ -1,0 +1,678 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>LaSagrada Hotel — Osmanbey, İstanbul | Lüks Butik Otel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Jost:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { margin:0; padding:0; box-sizing:border-box; }
+:root {
+  --gold: #C9A96E;
+  --gold-light: #E8D5B0;
+  --dark: #0C0C0A;
+  --dark2: #141412;
+  --dark3: #1C1B18;
+  --white: #FDFBF7;
+  --muted: #7A7060;
+  --nav-h: 76px;
+}
+html { scroll-behavior: smooth; }
+body { font-family:'Jost',sans-serif; background:var(--dark); color:var(--white); overflow-x:hidden; }
+img { display:block; max-width:100%; }
+a { text-decoration:none; color:inherit; }
+
+/* CURSOR */
+@media (pointer:fine) {
+  body { cursor:none; }
+  #cur,#curR { position:fixed; border-radius:50%; pointer-events:none; z-index:9999; }
+  #cur { width:8px; height:8px; background:var(--gold); transform:translate(-50%,-50%); }
+  #curR { width:38px; height:38px; border:1px solid rgba(201,169,110,.6); transform:translate(-50%,-50%); transition:width .3s,height .3s; }
+  #curR.big { width:58px; height:58px; }
+}
+
+/* NAV */
+#nav {
+  position:fixed; top:0; left:0; right:0; z-index:900;
+  height:var(--nav-h); display:flex; align-items:center;
+  justify-content:space-between; padding:0 48px;
+  transition:background .4s,box-shadow .4s;
+}
+#nav.scrolled { background:rgba(12,12,10,.96); backdrop-filter:blur(18px); box-shadow:0 1px 0 rgba(201,169,110,.12); }
+.logo { font-family:'Cormorant Garamond',serif; font-size:1.45rem; font-weight:300; letter-spacing:.28em; text-transform:uppercase; }
+.logo b { color:var(--gold); font-weight:300; }
+.nav-links { display:flex; gap:36px; list-style:none; }
+.nav-links a { font-size:.65rem; font-weight:300; letter-spacing:.2em; text-transform:uppercase; color:rgba(253,251,247,.72); transition:color .25s; position:relative; padding-bottom:3px; }
+.nav-links a::after { content:''; position:absolute; bottom:0; left:0; width:0; height:1px; background:var(--gold); transition:width .3s; }
+.nav-links a:hover { color:var(--gold); }
+.nav-links a:hover::after { width:100%; }
+.nav-book { font-size:.62rem; font-weight:400; letter-spacing:.2em; text-transform:uppercase; color:var(--dark); background:var(--gold); padding:11px 26px; transition:background .25s; }
+.nav-book:hover { background:var(--gold-light); }
+.hamburger { display:none; flex-direction:column; gap:5px; background:none; border:none; cursor:pointer; padding:6px; }
+.hamburger span { display:block; width:24px; height:1px; background:var(--white); transition:all .3s; }
+.hamburger.open span:nth-child(1) { transform:rotate(45deg) translate(4px,4px); }
+.hamburger.open span:nth-child(2) { opacity:0; }
+.hamburger.open span:nth-child(3) { transform:rotate(-45deg) translate(4px,-4px); }
+#mobileMenu { display:none; position:fixed; top:var(--nav-h); left:0; right:0; bottom:0; background:rgba(12,12,10,.98); backdrop-filter:blur(20px); z-index:850; flex-direction:column; align-items:center; justify-content:center; gap:32px; }
+#mobileMenu.open { display:flex; }
+#mobileMenu a { font-family:'Cormorant Garamond',serif; font-size:2.2rem; font-weight:300; letter-spacing:.08em; color:var(--white); transition:color .25s; }
+#mobileMenu a:hover { color:var(--gold); }
+#mobileMenu .mob-book { font-family:'Jost',sans-serif; font-size:.7rem; letter-spacing:.25em; text-transform:uppercase; background:var(--gold); color:var(--dark); padding:14px 44px; margin-top:8px; }
+
+/* HERO */
+.hero { position:relative; height:100svh; min-height:580px; display:flex; align-items:flex-end; overflow:hidden; }
+.hero-bg { position:absolute; inset:0; background:url('https://image-tc.galaxy.tf/wijpeg-ei91gsi43pe0g918jwmfdftxz/lasagrada-exec-deluxe-room-02_standard.jpg') center/cover no-repeat; transform:scale(1.06); transition:transform 9s ease; filter:brightness(.45); }
+.hero-bg.loaded { transform:scale(1); }
+.hero-ovl { position:absolute; inset:0; background:linear-gradient(to top,rgba(12,12,10,.97) 0%,rgba(12,12,10,.3) 55%,transparent 100%); }
+.hero-content { position:relative; z-index:2; padding:0 48px 72px; max-width:820px; }
+.hero-eyebrow { font-size:.6rem; letter-spacing:.38em; text-transform:uppercase; color:var(--gold); display:flex; align-items:center; gap:14px; margin-bottom:22px; opacity:0; animation:fadeUp .9s .5s forwards; }
+.hero-eyebrow::before { content:''; width:36px; height:1px; background:var(--gold); }
+.hero h1 { font-family:'Cormorant Garamond',serif; font-size:clamp(3rem,7vw,6.8rem); font-weight:300; line-height:1.04; margin-bottom:28px; opacity:0; animation:fadeUp .9s .8s forwards; }
+.hero h1 em { font-style:italic; color:var(--gold-light); }
+.hero-sub { font-size:.88rem; font-weight:200; line-height:1.85; color:rgba(253,251,247,.6); max-width:460px; margin-bottom:44px; opacity:0; animation:fadeUp .9s 1.1s forwards; }
+.hero-btns { display:flex; gap:16px; flex-wrap:wrap; opacity:0; animation:fadeUp .9s 1.4s forwards; }
+.btn-gold { display:inline-block; padding:14px 40px; background:var(--gold); color:var(--dark); font-size:.62rem; letter-spacing:.22em; text-transform:uppercase; font-weight:500; transition:background .25s,transform .25s; }
+.btn-gold:hover { background:var(--gold-light); transform:translateY(-2px); }
+.btn-outline { display:inline-block; padding:13px 38px; border:1px solid rgba(201,169,110,.45); color:var(--gold); font-size:.62rem; letter-spacing:.22em; text-transform:uppercase; font-weight:300; transition:border-color .25s,background .25s; }
+.btn-outline:hover { border-color:var(--gold); background:rgba(201,169,110,.07); }
+.scroll-hint { position:absolute; bottom:32px; right:48px; display:flex; flex-direction:column; align-items:center; gap:8px; opacity:0; animation:fadeIn 1s 2.2s forwards; }
+.scroll-hint span { font-size:.5rem; letter-spacing:.3em; text-transform:uppercase; color:var(--gold); writing-mode:vertical-rl; }
+.scroll-hint::after { content:''; width:1px; height:56px; background:linear-gradient(to bottom,transparent,var(--gold)); animation:pulse 2s infinite; }
+
+/* BOOKING BAR */
+.booking-bar { background:var(--dark3); border-top:1px solid rgba(201,169,110,.18); display:flex; align-items:stretch; }
+.bb-field { flex:1; padding:26px 32px; border-right:1px solid rgba(201,169,110,.12); display:flex; flex-direction:column; gap:5px; }
+.bb-field label { font-size:.52rem; letter-spacing:.25em; text-transform:uppercase; color:var(--gold); }
+.bb-field input,.bb-field select { background:none; border:none; outline:none; color:var(--white); font-family:'Cormorant Garamond',serif; font-size:1.05rem; font-weight:300; width:100%; color-scheme:dark; }
+.bb-field select option { background:var(--dark3); }
+.bb-submit { padding:0 44px; background:var(--gold); color:var(--dark); border:none; font-family:'Jost',sans-serif; font-size:.62rem; letter-spacing:.2em; text-transform:uppercase; font-weight:500; cursor:pointer; white-space:nowrap; transition:background .25s; }
+.bb-submit:hover { background:var(--gold-light); }
+
+/* SECTION COMMONS */
+.s-tag { font-size:.58rem; letter-spacing:.35em; text-transform:uppercase; color:var(--gold); display:flex; align-items:center; gap:12px; margin-bottom:18px; }
+.s-tag::before { content:''; width:28px; height:1px; background:var(--gold); flex-shrink:0; }
+.s-title { font-family:'Cormorant Garamond',serif; font-size:clamp(2rem,4vw,3.8rem); font-weight:300; line-height:1.12; }
+.s-title em { font-style:italic; color:var(--gold-light); }
+.s-desc { font-size:.84rem; font-weight:200; line-height:1.9; color:var(--muted); max-width:500px; }
+
+/* ABOUT */
+#about { display:grid; grid-template-columns:1fr 1fr; gap:80px; align-items:center; padding:110px 48px; }
+.intro-visual { position:relative; height:600px; }
+.iv-main { position:absolute; top:0; left:0; width:76%; height:84%; object-fit:cover; filter:brightness(.88); }
+.iv-accent { position:absolute; bottom:0; right:0; width:50%; height:52%; object-fit:cover; filter:brightness(.9); border:5px solid var(--dark); }
+.iv-badge { position:absolute; top:50%; right:0; transform:translate(40%,-50%); width:92px; height:92px; border-radius:50%; background:var(--gold); display:flex; flex-direction:column; align-items:center; justify-content:center; z-index:4; }
+.iv-badge span:first-child { font-family:'Cormorant Garamond',serif; font-size:1.9rem; font-weight:300; color:var(--dark); line-height:1; }
+.iv-badge span:last-child { font-size:.45rem; letter-spacing:.18em; text-transform:uppercase; color:rgba(12,12,10,.65); }
+.intro-text { display:flex; flex-direction:column; gap:24px; }
+.intro-stats { display:flex; gap:36px; margin-top:20px; padding-top:36px; border-top:1px solid rgba(201,169,110,.18); flex-wrap:wrap; }
+.stat-num { font-family:'Cormorant Garamond',serif; font-size:2.2rem; font-weight:300; color:var(--gold); line-height:1; }
+.stat-lbl { font-size:.58rem; letter-spacing:.18em; text-transform:uppercase; color:var(--muted); margin-top:4px; }
+
+/* ROOMS */
+#odalar { background:var(--dark2); padding:110px 48px; }
+.rooms-hd { display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:60px; }
+.rooms-grid { display:grid; grid-template-columns:1.45fr 1fr 1fr; grid-template-rows:380px 300px; gap:14px; }
+.r-card { position:relative; overflow:hidden; display:block; }
+.r-card:first-child { grid-row:1/3; }
+.r-card img { width:100%; height:100%; object-fit:cover; transition:transform .7s cubic-bezier(.25,.46,.45,.94),filter .4s; filter:brightness(.58); }
+.r-card:hover img { transform:scale(1.07); filter:brightness(.42); }
+.r-info { position:absolute; bottom:0; left:0; right:0; padding:28px; background:linear-gradient(to top,rgba(12,12,10,.92),transparent); transform:translateY(6px); transition:transform .35s; }
+.r-card:hover .r-info { transform:translateY(0); }
+.r-type { font-size:.52rem; letter-spacing:.3em; text-transform:uppercase; color:var(--gold); margin-bottom:6px; }
+.r-name { font-family:'Cormorant Garamond',serif; font-size:1.55rem; font-weight:300; margin-bottom:8px; }
+.r-card:first-child .r-name { font-size:2.1rem; }
+.r-meta { font-size:.68rem; font-weight:200; color:rgba(253,251,247,.55); margin-bottom:12px; display:flex; gap:16px; flex-wrap:wrap; }
+.r-price { display:flex; justify-content:space-between; align-items:center; opacity:0; transform:translateY(8px); transition:opacity .35s .08s,transform .35s .08s; }
+.r-card:hover .r-price { opacity:1; transform:translateY(0); }
+.r-from { font-size:.52rem; letter-spacing:.18em; color:var(--muted); text-transform:uppercase; }
+.r-amt { font-family:'Cormorant Garamond',serif; font-size:1.4rem; color:var(--gold); }
+.r-go { font-size:.55rem; letter-spacing:.2em; text-transform:uppercase; color:var(--gold); display:flex; align-items:center; gap:6px; }
+.r-go::after { content:'→'; }
+
+/* DINING */
+#dining { display:grid; grid-template-columns:1fr 1fr; padding:0; }
+.d-content { background:var(--dark); padding:110px 72px; display:flex; flex-direction:column; justify-content:center; gap:24px; }
+.d-visual { position:relative; min-height:660px; overflow:hidden; }
+.d-visual img { width:100%; height:100%; object-fit:cover; filter:brightness(.65); transition:transform .7s ease; }
+#dining:hover .d-visual img { transform:scale(1.04); }
+.d-list { display:flex; flex-direction:column; gap:18px; margin-top:16px; }
+.d-item { display:flex; justify-content:space-between; align-items:center; padding:20px 24px; border:1px solid rgba(201,169,110,.18); transition:border-color .25s,background .25s; }
+.d-item:hover { border-color:var(--gold); background:rgba(201,169,110,.05); }
+.d-item-name { font-family:'Cormorant Garamond',serif; font-size:1.25rem; font-weight:300; margin-bottom:3px; }
+.d-item-sub { font-size:.68rem; font-weight:200; color:var(--muted); }
+.d-tag { font-size:.5rem; letter-spacing:.2em; text-transform:uppercase; color:var(--gold); border:1px solid rgba(201,169,110,.35); padding:5px 12px; white-space:nowrap; }
+
+/* SPA */
+#spa { background:var(--dark3); border-top:1px solid rgba(201,169,110,.12); display:grid; grid-template-columns:1fr 1fr; gap:0; }
+.spa-img { overflow:hidden; min-height:400px; }
+.spa-img img { width:100%; height:100%; object-fit:cover; filter:brightness(.6); transition:transform .6s; }
+.spa-img:hover img { transform:scale(1.05); }
+.spa-text { padding:80px 72px; display:flex; flex-direction:column; justify-content:center; gap:22px; }
+
+/* GALLERY */
+.gallery-strip { background:var(--dark2); padding:60px 0; overflow:hidden; }
+.gs-track { display:flex; gap:12px; animation:slide 36s linear infinite; }
+.gs-track img { height:260px; width:360px; flex-shrink:0; object-fit:cover; filter:brightness(.75); transition:filter .3s; }
+.gs-track img:hover { filter:brightness(1); }
+
+/* EXPERIENCES */
+#kesfet { background:var(--dark2); padding:110px 48px; }
+.exp-hd { display:flex; justify-content:space-between; align-items:flex-end; margin-bottom:60px; }
+.exp-grid { display:grid; grid-template-columns:repeat(4,1fr); gap:14px; }
+.e-card { position:relative; height:360px; overflow:hidden; }
+.e-card img { width:100%; height:100%; object-fit:cover; filter:brightness(.52); transition:transform .6s,filter .4s; }
+.e-card:hover img { transform:scale(1.08); filter:brightness(.38); }
+.e-info { position:absolute; bottom:0; left:0; right:0; padding:24px 20px; background:linear-gradient(to top,rgba(12,12,10,.88),transparent); }
+.e-cat { font-size:.5rem; letter-spacing:.28em; text-transform:uppercase; color:var(--gold); margin-bottom:5px; }
+.e-name { font-family:'Cormorant Garamond',serif; font-size:1.15rem; font-weight:300; }
+.e-hover { position:absolute; inset:0; display:flex; align-items:center; justify-content:center; opacity:0; transition:opacity .3s; }
+.e-card:hover .e-hover { opacity:1; }
+.e-hover span { font-size:.58rem; letter-spacing:.22em; text-transform:uppercase; color:var(--gold); border:1px solid var(--gold); padding:10px 22px; background:rgba(12,12,10,.5); backdrop-filter:blur(4px); }
+
+/* AMENITIES */
+#hizmetler { background:var(--dark); padding:110px 48px; text-align:center; }
+#hizmetler .s-tag { justify-content:center; }
+#hizmetler .s-tag::before { display:none; }
+.am-grid { display:grid; grid-template-columns:repeat(6,1fr); gap:32px; margin-top:72px; }
+.am-item { display:flex; flex-direction:column; align-items:center; gap:14px; }
+.am-icon { width:54px; height:54px; border-radius:50%; border:1px solid rgba(201,169,110,.25); display:flex; align-items:center; justify-content:center; font-size:1.25rem; transition:border-color .25s,background .25s; }
+.am-item:hover .am-icon { border-color:var(--gold); background:rgba(201,169,110,.08); }
+.am-lbl { font-size:.55rem; letter-spacing:.18em; text-transform:uppercase; color:var(--muted); transition:color .25s; text-align:center; }
+.am-item:hover .am-lbl { color:var(--gold-light); }
+
+/* QUOTE */
+.quote-band { background:var(--gold); padding:90px 48px; text-align:center; position:relative; overflow:hidden; }
+.quote-band::before { content:'"'; font-family:'Cormorant Garamond',serif; font-size:28rem; color:rgba(12,12,10,.07); position:absolute; top:-80px; left:50%; transform:translateX(-50%); line-height:1; pointer-events:none; }
+.quote-band blockquote { font-family:'Cormorant Garamond',serif; font-size:clamp(1.3rem,2.4vw,2rem); font-style:italic; font-weight:300; color:var(--dark); max-width:780px; margin:0 auto 28px; line-height:1.65; position:relative; }
+.q-author { font-size:.6rem; letter-spacing:.3em; text-transform:uppercase; color:rgba(12,12,10,.55); }
+.q-stars { font-size:.9rem; letter-spacing:4px; color:var(--dark); margin-bottom:18px; }
+
+/* CONTACT */
+#iletisim { background:var(--dark3); border-top:1px solid rgba(201,169,110,.14); border-bottom:1px solid rgba(201,169,110,.14); padding:56px 48px; display:flex; justify-content:space-between; align-items:center; gap:48px; flex-wrap:wrap; }
+.ct-item { display:flex; flex-direction:column; gap:5px; }
+.ct-lbl { font-size:.52rem; letter-spacing:.28em; text-transform:uppercase; color:var(--gold); }
+.ct-val { font-family:'Cormorant Garamond',serif; font-size:1.18rem; font-weight:300; }
+.ct-div { width:1px; height:52px; background:rgba(201,169,110,.18); }
+
+/* MAP */
+.map-wrap { width:100%; height:360px; overflow:hidden; }
+.map-wrap iframe { width:100%; height:100%; border:0; filter:grayscale(1) invert(1) brightness(.6); }
+
+/* FOOTER */
+footer { background:var(--dark3); border-top:1px solid rgba(201,169,110,.12); padding:80px 48px 40px; }
+.ft-grid { display:grid; grid-template-columns:1.6fr 1fr 1fr 1fr; gap:52px; padding-bottom:56px; border-bottom:1px solid rgba(201,169,110,.1); margin-bottom:36px; }
+.ft-brand p { margin-top:18px; font-size:.78rem; font-weight:200; line-height:1.85; color:var(--muted); max-width:270px; }
+.ft-social { display:flex; gap:12px; margin-top:24px; }
+.soc-btn { width:36px; height:36px; border:1px solid rgba(201,169,110,.25); display:flex; align-items:center; justify-content:center; font-size:.75rem; color:var(--gold); transition:border-color .25s,background .25s; }
+.soc-btn:hover { border-color:var(--gold); background:rgba(201,169,110,.1); }
+.ft-col h4 { font-size:.57rem; letter-spacing:.24em; text-transform:uppercase; color:var(--gold); margin-bottom:22px; }
+.ft-col ul { list-style:none; display:flex; flex-direction:column; gap:11px; }
+.ft-col li a { font-size:.78rem; font-weight:200; color:var(--muted); letter-spacing:.04em; transition:color .25s; }
+.ft-col li a:hover { color:var(--gold-light); }
+.ft-bottom { display:flex; justify-content:space-between; align-items:center; font-size:.6rem; color:rgba(122,112,96,.45); letter-spacing:.1em; flex-wrap:wrap; gap:12px; }
+
+/* ANIMATIONS */
+@keyframes fadeUp { from{opacity:0;transform:translateY(28px)} to{opacity:1;transform:translateY(0)} }
+@keyframes fadeIn { from{opacity:0} to{opacity:1} }
+@keyframes pulse { 0%,100%{opacity:.35} 50%{opacity:1} }
+@keyframes slide { from{transform:translateX(0)} to{transform:translateX(-50%)} }
+.reveal { opacity:0; transform:translateY(36px); transition:opacity .75s ease,transform .75s ease; }
+.reveal.on { opacity:1; transform:translateY(0); }
+.d1{transition-delay:.12s} .d2{transition-delay:.24s} .d3{transition-delay:.36s}
+
+/* MOBILE */
+@media(max-width:1100px){
+  .rooms-grid { grid-template-columns:1fr 1fr; grid-template-rows:auto; }
+  .r-card:first-child { grid-row:auto; }
+  .r-card { height:300px; }
+  .am-grid { grid-template-columns:repeat(4,1fr); }
+}
+@media(max-width:900px){
+  :root { --nav-h:64px; }
+  #nav { padding:0 20px; }
+  .nav-links,.nav-book { display:none; }
+  .hamburger { display:flex; }
+  /* hero */
+  .hero-content { padding:0 20px 56px; }
+  .scroll-hint { display:none; }
+  /* booking */
+  .booking-bar { flex-direction:column; }
+  .bb-field { border-right:none; border-bottom:1px solid rgba(201,169,110,.12); padding:16px 20px; }
+  .bb-submit { padding:18px 20px; }
+  /* about */
+  #about { grid-template-columns:1fr; padding:64px 20px; gap:40px; }
+  .intro-visual { height:340px; }
+  .iv-badge { display:none; }
+  /* rooms */
+  #odalar { padding:64px 20px; }
+  .rooms-hd { flex-direction:column; align-items:flex-start; gap:20px; }
+  .rooms-grid { grid-template-columns:1fr; grid-template-rows:auto; gap:12px; }
+  .r-card { height:270px; }
+  .r-card:first-child { grid-row:auto; }
+  .r-price { opacity:1; transform:translateY(0); }
+  /* dining */
+  #dining { grid-template-columns:1fr; }
+  .d-content { padding:64px 20px; }
+  .d-visual { min-height:280px; }
+  /* spa */
+  #spa { grid-template-columns:1fr; }
+  .spa-img { min-height:260px; }
+  .spa-text { padding:52px 20px; }
+  /* experiences */
+  #kesfet { padding:64px 20px; }
+  .exp-hd { flex-direction:column; align-items:flex-start; gap:20px; }
+  .exp-grid { grid-template-columns:1fr 1fr; gap:12px; }
+  .e-card { height:230px; }
+  .e-hover { display:none; }
+  /* amenities */
+  #hizmetler { padding:64px 20px; }
+  .am-grid { grid-template-columns:repeat(3,1fr); gap:24px; }
+  /* quote */
+  .quote-band { padding:64px 20px; }
+  /* contact */
+  #iletisim { padding:44px 20px; gap:24px; }
+  .ct-div { display:none; }
+  .map-wrap { height:240px; }
+  /* footer */
+  footer { padding:56px 20px 32px; }
+  .ft-grid { grid-template-columns:1fr 1fr; gap:32px; }
+}
+@media(max-width:520px){
+  .exp-grid { grid-template-columns:1fr; }
+  .am-grid { grid-template-columns:repeat(2,1fr); }
+  .ft-grid { grid-template-columns:1fr; }
+  .hero-btns { flex-direction:column; }
+  .btn-gold,.btn-outline { text-align:center; }
+  .intro-stats { flex-wrap:wrap; gap:20px; }
+  .rooms-grid { grid-template-columns:1fr; }
+  .d-item { flex-direction:column; align-items:flex-start; gap:10px; }
+}
+</style>
+</head>
+<body>
+
+<div id="cur"></div>
+<div id="curR"></div>
+
+<!-- NAV -->
+<nav id="nav">
+  <a href="#" class="logo">La<b>S</b>agrada</a>
+  <ul class="nav-links">
+    <li><a href="#odalar">Odalar</a></li>
+    <li><a href="#dining">Restoran</a></li>
+    <li><a href="#spa">Spa</a></li>
+    <li><a href="#kesfet">Çevre</a></li>
+    <li><a href="#iletisim">İletişim</a></li>
+  </ul>
+  <a href="https://reservations.travelclick.com/99919" target="_blank" class="nav-book">Rezervasyon</a>
+  <button class="hamburger" id="ham" aria-label="Menü">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+
+<div id="mobileMenu">
+  <a href="#odalar" class="mob-link">Odalar</a>
+  <a href="#dining" class="mob-link">Restoran</a>
+  <a href="#spa" class="mob-link">Spa</a>
+  <a href="#kesfet" class="mob-link">Çevre</a>
+  <a href="#iletisim" class="mob-link">İletişim</a>
+  <a href="https://reservations.travelclick.com/99919" target="_blank" class="mob-book">Rezervasyon Yap</a>
+</div>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg" id="heroBg"></div>
+  <div class="hero-ovl"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">İstanbul · Osmanbey · Lüks Butik Otel</div>
+    <h1>Şehrin <em>Kalbinde</em><br>Saf Lüks</h1>
+    <p class="hero-sub">Taksim'e dakikalar uzaklıkta, Nişantaşı'nın zarif caddelerinde. LaSagrada Hotel; tasarımın, sessizliğin ve İstanbul'un eşsiz enerjisinin kesiştiği noktada sizi bekliyor.</p>
+    <div class="hero-btns">
+      <a href="https://reservations.travelclick.com/99919" target="_blank" class="btn-gold">Oda Rezervasyonu</a>
+      <a href="#odalar" class="btn-outline">Odaları Keşfet</a>
+    </div>
+  </div>
+  <div class="scroll-hint"><span>Kaydır</span></div>
+</section>
+
+<!-- BOOKING BAR -->
+<div class="booking-bar">
+  <div class="bb-field">
+    <label>Giriş Tarihi</label>
+    <input type="date" id="ci">
+  </div>
+  <div class="bb-field">
+    <label>Çıkış Tarihi</label>
+    <input type="date" id="co">
+  </div>
+  <div class="bb-field">
+    <label>Misafir</label>
+    <select>
+      <option>1 Yetişkin</option>
+      <option>2 Yetişkin</option>
+      <option>2 Yetişkin + 1 Çocuk</option>
+      <option>3 Yetişkin</option>
+    </select>
+  </div>
+  <div class="bb-field">
+    <label>Oda Sayısı</label>
+    <select>
+      <option>1 Oda</option>
+      <option>2 Oda</option>
+      <option>3 Oda</option>
+    </select>
+  </div>
+  <button class="bb-submit" onclick="window.open('https://reservations.travelclick.com/99919','_blank')">Müsaitlik Sorgula</button>
+</div>
+
+<!-- ABOUT -->
+<section id="about">
+  <div class="intro-visual reveal">
+    <img class="iv-main" src="https://image-tc.galaxy.tf/wijpeg-cplrwn4zkvxdnkqu9xqg5f0wi/ufu6167-hdr-2_standard.jpg" alt="Deluxe Oda" loading="lazy">
+    <img class="iv-accent" src="https://image-tc.galaxy.tf/wijpeg-5442f7o08an7ogezo3fx00rqy/3fb1a_standard.jpg" alt="SMOG Lounge" loading="lazy">
+    <div class="iv-badge"><span>★ 4</span><span>Yıldız</span></div>
+  </div>
+  <div class="intro-text">
+    <div class="s-tag reveal">Hakkımızda</div>
+    <h2 class="s-title reveal d1">Osmanbey'in<br><em>Zarif Sığınağı</em></h2>
+    <p class="s-desc reveal d2">LaSagrada Hotel, İstanbul'un en canlı semtlerinden Osmanbey'de şehrin büyülü dokusunu misafirlerine sunuyor. Taksim'e ve Nişantaşı'na yürüme mesafesinde, zarif tasarımı ve kişisel hizmet anlayışıyla fark yaratıyor.</p>
+    <p class="s-desc reveal d2" style="margin-top:-8px;">Her odamız VRV klima, yüksek hızlı WiFi ve Molton Brown ürünleriyle donatılmıştır. Daphne Restaurant'ın organik kahvaltısından SMOG Rooftop Lounge'un çatı manzarasına uzanan eşsiz bir deneyim sizi bekliyor.</p>
+    <div class="intro-stats reveal d3">
+      <div><div class="stat-num">80+</div><div class="stat-lbl">Oda</div></div>
+      <div><div class="stat-num">2</div><div class="stat-lbl">Restoran</div></div>
+      <div><div class="stat-num">5dk</div><div class="stat-lbl">Taksim'e</div></div>
+      <div><div class="stat-num">★4</div><div class="stat-lbl">Yıldız</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ROOMS -->
+<section id="odalar">
+  <div class="rooms-hd">
+    <div>
+      <div class="s-tag reveal">Konaklama</div>
+      <h2 class="s-title reveal d1">Odalar &amp; <em>Süitler</em></h2>
+    </div>
+    <a href="https://reservations.travelclick.com/99919" target="_blank" class="btn-outline reveal">Tümünü Gör</a>
+  </div>
+  <div class="rooms-grid">
+    <a class="r-card" href="https://www.lasagradahotel.com/tr/odalar/executive-deluxe-oda" target="_blank">
+      <img src="https://image-tc.galaxy.tf/wijpeg-ei91gsi43pe0g918jwmfdftxz/lasagrada-exec-deluxe-room-02_standard.jpg" alt="Executive Deluxe" loading="lazy">
+      <div class="r-info">
+        <div class="r-type">Flagship Oda</div>
+        <div class="r-name">Executive Deluxe Terası</div>
+        <div class="r-meta"><span>81 m²</span><span>Şehir Manzarası</span><span>41m² Teras</span></div>
+        <div class="r-price"><div><div class="r-from">Gecelik itibaren</div><div class="r-amt">Fiyat Al</div></div><span class="r-go">Detay</span></div>
+      </div>
+    </a>
+    <a class="r-card" href="https://www.lasagradahotel.com/tr/odalar/deluxe-twin" target="_blank">
+      <img src="https://image-tc.galaxy.tf/wijpeg-148dxz3b23ejmwbi872by0p6q/ufu6008-hdr-2_standard.jpg" alt="Deluxe Twin" loading="lazy">
+      <div class="r-info">
+        <div class="r-type">Çift Kişilik</div>
+        <div class="r-name">Deluxe Twin</div>
+        <div class="r-meta"><span>26–30 m²</span><span>2 Ayrı Yatak</span></div>
+        <div class="r-price"><div><div class="r-from">Gecelik</div><div class="r-amt">€103</div></div><span class="r-go">Detay</span></div>
+      </div>
+    </a>
+    <a class="r-card" href="https://www.lasagradahotel.com/tr/odalar/deluxe-rooms" target="_blank">
+      <img src="https://image-tc.galaxy.tf/wijpeg-cplrwn4zkvxdnkqu9xqg5f0wi/ufu6167-hdr-2_standard.jpg" alt="Deluxe Oda" loading="lazy">
+      <div class="r-info">
+        <div class="r-type">Standart Lüks</div>
+        <div class="r-name">Deluxe Oda</div>
+        <div class="r-meta"><span>26–30 m²</span><span>Smart TV</span></div>
+        <div class="r-price"><div><div class="r-from">Gecelik</div><div class="r-amt">€103</div></div><span class="r-go">Detay</span></div>
+      </div>
+    </a>
+    <a class="r-card" href="https://www.lasagradahotel.com/tr/odalar/luxury-deluxe-oda" target="_blank">
+      <img src="https://image-tc.galaxy.tf/wijpeg-5jaiu5lx2znz1oqezhq61gcmi/luxury-room-1_standard.jpg" alt="Luxury Deluxe" loading="lazy">
+      <div class="r-info">
+        <div class="r-type">Premium</div>
+        <div class="r-name">Luxury Deluxe</div>
+        <div class="r-meta"><span>35–40 m²</span><span>Molton Brown</span></div>
+        <div class="r-price"><div><div class="r-from">Gecelik</div><div class="r-amt">Fiyat Al</div></div><span class="r-go">Detay</span></div>
+      </div>
+    </a>
+    <a class="r-card" href="https://www.lasagradahotel.com/tr/odalar/luxury-deluxe-terasli-oda" target="_blank">
+      <img src="https://image-tc.galaxy.tf/wijpeg-1pfc5dgdr2w2ins6eszi679is/ufu6251-hdr_standard.jpg" alt="Teraslı Oda" loading="lazy">
+      <div class="r-info">
+        <div class="r-type">Özel Teras</div>
+        <div class="r-name">Luxury Teraslı Oda</div>
+        <div class="r-meta"><span>30m² Oda</span><span>20m² Teras</span></div>
+        <div class="r-price"><div><div class="r-from">Gecelik</div><div class="r-amt">Fiyat Al</div></div><span class="r-go">Detay</span></div>
+      </div>
+    </a>
+  </div>
+</section>
+
+<!-- DINING -->
+<section id="dining">
+  <div class="d-content">
+    <div class="s-tag reveal">Gastronomi</div>
+    <h2 class="s-title reveal d1">Damağınıza<br><em>Yolculuk</em></h2>
+    <p class="s-desc reveal d2">Daphne Restaurant'ın zengin organik açık büfesinden SMOG Rooftop Lounge'un çatı katı keyfine uzanan bir gastronomi dünyası sizi bekliyor.</p>
+    <div class="d-list reveal d3">
+      <a class="d-item" href="https://www.lasagradahotel.com/tr/restaurant-bar/daphne-restaurant" target="_blank">
+        <div><div class="d-item-name">Daphne Restaurant</div><div class="d-item-sub">Organik Açık Büfe · 330 m² · Hft içi 07:00–10:30 · Hft sonu 07:00–11:00</div></div>
+        <span class="d-tag">Kahvaltı</span>
+      </a>
+      <a class="d-item" href="https://www.lasagradahotel.com/tr/restaurant-bar/smog-shisha-lounge" target="_blank">
+        <div><div class="d-item-name">SMOG Rooftop Lounge</div><div class="d-item-sub">A'La Carte · Çatı Katı · Öğle &amp; Akşam Yemeği</div></div>
+        <span class="d-tag">Rooftop</span>
+      </a>
+    </div>
+  </div>
+  <div class="d-visual">
+    <img src="https://image-tc.galaxy.tf/wijpeg-5vzvrmvaoijdvvr7esqc190bs/lasagrada-breakfast-01_standard.jpg" alt="Daphne Restaurant" loading="lazy">
+  </div>
+</section>
+
+<!-- SPA -->
+<section id="spa">
+  <div class="spa-img">
+    <img src="https://image-tc.galaxy.tf/wijpeg-7nbve1szovijxgyjpr4wdxiwk/file.jpg" alt="Spa & Wellness" loading="lazy">
+  </div>
+  <div class="spa-text">
+    <div class="s-tag reveal">Spa &amp; Wellness</div>
+    <h2 class="s-title reveal d1">Bedeninizi<br><em>Şımartın</em></h2>
+    <p class="s-desc reveal d2">Sauna, buhar odası, soğuk oda, Türk hamamı, kapalı yüzme havuzu ve jakuzi ile tam donanımlı spa kompleksimizde kendinizi yenileyin. Masaj odaları ve fitness merkezimiz her gün hizmetinizdedir.</p>
+    <a href="https://www.lasagradahotel.com/spa" target="_blank" class="btn-outline reveal d3" style="align-self:flex-start;">Spa'yı Keşfet</a>
+  </div>
+</section>
+
+<!-- GALLERY STRIP -->
+<div class="gallery-strip">
+  <div class="gs-track" id="gsTrack">
+    <img src="https://image-tc.galaxy.tf/wijpeg-148dxz3b23ejmwbi872by0p6q/ufu6008-hdr-2_standard.jpg" alt="Oda" loading="lazy">
+    <img src="https://image-tc.galaxy.tf/wijpeg-5442f7o08an7ogezo3fx00rqy/3fb1a_standard.jpg" alt="SMOG" loading="lazy">
+    <img src="https://image-tc.galaxy.tf/wijpeg-5vzvrmvaoijdvvr7esqc190bs/lasagrada-breakfast-01_standard.jpg" alt="Kahvaltı" loading="lazy">
+    <img src="https://image-tc.galaxy.tf/wijpeg-ei91gsi43pe0g918jwmfdftxz/lasagrada-exec-deluxe-room-02_standard.jpg" alt="Executive" loading="lazy">
+    <img src="https://image-tc.galaxy.tf/wijpeg-1pfc5dgdr2w2ins6eszi679is/ufu6251-hdr_standard.jpg" alt="Teras" loading="lazy">
+    <img src="https://image-tc.galaxy.tf/wijpeg-5jaiu5lx2znz1oqezhq61gcmi/luxury-room-1_standard.jpg" alt="Luxury" loading="lazy">
+    <img src="https://image-tc.galaxy.tf/wijpeg-4cc2vz8emn12ayyoof8nkzhdc/file.jpg" alt="Restoran" loading="lazy">
+    <img src="https://image-tc.galaxy.tf/wijpeg-148dxz3b23ejmwbi872by0p6q/ufu6008-hdr-2_standard.jpg" alt="" loading="lazy">
+    <img src="https://image-tc.galaxy.tf/wijpeg-5442f7o08an7ogezo3fx00rqy/3fb1a_standard.jpg" alt="" loading="lazy">
+    <img src="https://image-tc.galaxy.tf/wijpeg-5vzvrmvaoijdvvr7esqc190bs/lasagrada-breakfast-01_standard.jpg" alt="" loading="lazy">
+    <img src="https://image-tc.galaxy.tf/wijpeg-ei91gsi43pe0g918jwmfdftxz/lasagrada-exec-deluxe-room-02_standard.jpg" alt="" loading="lazy">
+    <img src="https://image-tc.galaxy.tf/wijpeg-1pfc5dgdr2w2ins6eszi679is/ufu6251-hdr_standard.jpg" alt="" loading="lazy">
+    <img src="https://image-tc.galaxy.tf/wijpeg-5jaiu5lx2znz1oqezhq61gcmi/luxury-room-1_standard.jpg" alt="" loading="lazy">
+    <img src="https://image-tc.galaxy.tf/wijpeg-4cc2vz8emn12ayyoof8nkzhdc/file.jpg" alt="" loading="lazy">
+  </div>
+</div>
+
+<!-- EXPERIENCES -->
+<section id="kesfet">
+  <div class="exp-hd">
+    <div>
+      <div class="s-tag reveal">Çevrenizi Keşfedin</div>
+      <h2 class="s-title reveal d1">İstanbul'u <em>Yaşayın</em></h2>
+    </div>
+    <a href="https://www.lasagradahotel.com/tr/%C3%A7evre" target="_blank" class="btn-outline reveal">Tüm Yerler</a>
+  </div>
+  <div class="exp-grid">
+    <div class="e-card reveal"><img src="https://image-tc.galaxy.tf/wijpeg-8u65sbsb2jgpuzwmbgwl1zix5/nisantasi_standard.jpg" alt="Nişantaşı" loading="lazy"><div class="e-info"><div class="e-cat">Alışveriş &amp; Yaşam</div><div class="e-name">Nişantaşı</div></div><div class="e-hover"><span>Keşfet</span></div></div>
+    <div class="e-card reveal d1"><img src="https://image-tc.galaxy.tf/wijpeg-9za61xug9uaq1pbug8fnxpung/ayasofya_standard.jpg" alt="Ayasofya" loading="lazy"><div class="e-info"><div class="e-cat">Kültür &amp; Tarih</div><div class="e-name">Ayasofya</div></div><div class="e-hover"><span>Keşfet</span></div></div>
+    <div class="e-card reveal d2"><img src="https://image-tc.galaxy.tf/wijpeg-deznorw7icf3ogyydq14sdyi9/dolmabahce-sarayi_standard.jpg" alt="Dolmabahçe" loading="lazy"><div class="e-info"><div class="e-cat">Saray &amp; Tarih</div><div class="e-name">Dolmabahçe Sarayı</div></div><div class="e-hover"><span>Keşfet</span></div></div>
+    <div class="e-card reveal d3"><img src="https://image-tc.galaxy.tf/wijpeg-4jihkimaoxj9vm5sgjlygqbae/kanyon_standard.jpg" alt="Kanyon AVM" loading="lazy"><div class="e-info"><div class="e-cat">Alışveriş</div><div class="e-name">Kanyon AVM</div></div><div class="e-hover"><span>Keşfet</span></div></div>
+    <div class="e-card reveal"><img src="https://image-tc.galaxy.tf/wijpeg-b4ldhqq6pnfzqn65itukrqx9z/galata-tower_standard.jpg" alt="Galata Kulesi" loading="lazy"><div class="e-info"><div class="e-cat">Tarihi Yapı</div><div class="e-name">Galata Kulesi</div></div><div class="e-hover"><span>Keşfet</span></div></div>
+    <div class="e-card reveal d1"><img src="https://image-tc.galaxy.tf/wijpeg-8qlc24q3zg5x6phlof338quok/basilica-cistern_standard.jpg" alt="Yerebatan" loading="lazy"><div class="e-info"><div class="e-cat">Tarihi</div><div class="e-name">Yerebatan Sarnıcı</div></div><div class="e-hover"><span>Keşfet</span></div></div>
+    <div class="e-card reveal d2"><img src="https://image-tc.galaxy.tf/wijpeg-1s7f8r0leer7sn01xflu8jgwr/istiklal-street_standard.jpg" alt="İstiklal" loading="lazy"><div class="e-info"><div class="e-cat">Yaşam &amp; Eğlence</div><div class="e-name">İstiklal Caddesi</div></div><div class="e-hover"><span>Keşfet</span></div></div>
+    <div class="e-card reveal d3"><img src="https://image-tc.galaxy.tf/wijpeg-66tptc6rtmu2ov5edc66za00y/karakoey_standard.jpg" alt="Karaköy" loading="lazy"><div class="e-info"><div class="e-cat">Sanat &amp; Gastronomi</div><div class="e-name">Karaköy</div></div><div class="e-hover"><span>Keşfet</span></div></div>
+  </div>
+</section>
+
+<!-- AMENITIES -->
+<section id="hizmetler">
+  <div class="s-tag">Hizmetlerimiz</div>
+  <h2 class="s-title">Her İhtiyacınız <em>Düşünüldü</em></h2>
+  <div class="am-grid">
+    <div class="am-item reveal"><div class="am-icon">📶</div><span class="am-lbl">Ücretsiz WiFi</span></div>
+    <div class="am-item reveal d1"><div class="am-icon">🏊</div><span class="am-lbl">Yüzme Havuzu</span></div>
+    <div class="am-item reveal d2"><div class="am-icon">🧖</div><span class="am-lbl">Spa &amp; Hamam</span></div>
+    <div class="am-item reveal d3"><div class="am-icon">🏋️</div><span class="am-lbl">Fitness Center</span></div>
+    <div class="am-item reveal"><div class="am-icon">🍳</div><span class="am-lbl">Açık Büfe Kahvaltı</span></div>
+    <div class="am-item reveal d1"><div class="am-icon">🍸</div><span class="am-lbl">Rooftop Bar</span></div>
+    <div class="am-item reveal d2"><div class="am-icon">🅿️</div><span class="am-lbl">Vale Park</span></div>
+    <div class="am-item reveal d3"><div class="am-icon">🚖</div><span class="am-lbl">Transfer Hizmeti</span></div>
+    <div class="am-item reveal"><div class="am-icon">🛎️</div><span class="am-lbl">24s Resepsiyon</span></div>
+    <div class="am-item reveal d1"><div class="am-icon">🧴</div><span class="am-lbl">Molton Brown</span></div>
+    <div class="am-item reveal d2"><div class="am-icon">❄️</div><span class="am-lbl">VRV Klima</span></div>
+    <div class="am-item reveal d3"><div class="am-icon">📺</div><span class="am-lbl">Smart TV</span></div>
+  </div>
+</section>
+
+<!-- QUOTE -->
+<div class="quote-band">
+  <div class="q-stars">★★★★★</div>
+  <blockquote>"LaSagrada Hotel, İstanbul'da kaldığım en özel yerlerden biri. Odalar zarif, personel samimi ve lokasyon mükemmel. Sabah kahvaltısı ise unutulmaz bir deneyim."</blockquote>
+  <div class="q-author">Maria S. — TripAdvisor Değerlendirmesi</div>
+</div>
+
+<!-- CONTACT -->
+<div id="iletisim">
+  <div class="ct-item">
+    <span class="ct-lbl">Adres</span>
+    <span class="ct-val">Halaskargazi Cad. No:96, Osmanbey · Şişli</span>
+  </div>
+  <div class="ct-div"></div>
+  <div class="ct-item">
+    <span class="ct-lbl">Telefon</span>
+    <a href="tel:+902123736666" class="ct-val">+90 212 373 66 66</a>
+  </div>
+  <div class="ct-div"></div>
+  <div class="ct-item">
+    <span class="ct-lbl">E-posta</span>
+    <a href="mailto:info@lasagradahotel.com" class="ct-val">info@lasagradahotel.com</a>
+  </div>
+  <div class="ct-div"></div>
+  <div class="ct-item">
+    <span class="ct-lbl">Metro</span>
+    <span class="ct-val">Osmanbey — M2 Hattı</span>
+  </div>
+  <a href="https://reservations.travelclick.com/99919" target="_blank" class="btn-gold" style="white-space:nowrap;flex-shrink:0;">Şimdi Rezerve Et</a>
+</div>
+
+<!-- MAP -->
+<div class="map-wrap">
+  <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3009.1757282024256!2d28.99327231541613!3d41.05115027929658!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x14cab7a27baaaaab%3A0x783bdf9bbbf7f52e!2sLaSagrada%20Hotel!5e0!3m2!1str!2str!4v1680000000000!5m2!1str!2str" allowfullscreen="" loading="lazy" referrerpolicy="no-referrer-when-downgrade"></iframe>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <div class="ft-grid">
+    <div class="ft-brand">
+      <div class="logo">La<b>S</b>agrada</div>
+      <p>İstanbul'un kalbinde, Osmanbey'in sakin sokakları arasında lüks ve tasarımın buluştuğu adres. Halaskargazi Cad. No:96, Şişli, İstanbul.</p>
+      <div class="ft-social">
+        <a href="#" class="soc-btn">f</a>
+        <a href="#" class="soc-btn">ig</a>
+        <a href="#" class="soc-btn">tw</a>
+        <a href="#" class="soc-btn">in</a>
+      </div>
+    </div>
+    <div class="ft-col">
+      <h4>Odalar</h4>
+      <ul>
+        <li><a href="https://www.lasagradahotel.com/tr/odalar/deluxe-twin" target="_blank">Deluxe Twin</a></li>
+        <li><a href="https://www.lasagradahotel.com/tr/odalar/deluxe-rooms" target="_blank">Deluxe Oda</a></li>
+        <li><a href="https://www.lasagradahotel.com/tr/odalar/luxury-deluxe-oda" target="_blank">Luxury Deluxe</a></li>
+        <li><a href="https://www.lasagradahotel.com/tr/odalar/luxury-deluxe-terasli-oda" target="_blank">Luxury Teraslı</a></li>
+        <li><a href="https://www.lasagradahotel.com/tr/odalar/executive-deluxe-oda" target="_blank">Executive Deluxe</a></li>
+      </ul>
+    </div>
+    <div class="ft-col">
+      <h4>Deneyimler</h4>
+      <ul>
+        <li><a href="https://www.lasagradahotel.com/tr/restaurant-bar/daphne-restaurant" target="_blank">Daphne Restaurant</a></li>
+        <li><a href="https://www.lasagradahotel.com/tr/restaurant-bar/smog-shisha-lounge" target="_blank">SMOG Rooftop Lounge</a></li>
+        <li><a href="https://www.lasagradahotel.com/spa" target="_blank">Spa &amp; Wellness</a></li>
+        <li><a href="https://www.lasagradahotel.com/tr/promosyonlar" target="_blank">Özel Teklifler</a></li>
+        <li><a href="https://www.lasagradahotel.com/tr/%C3%A7evre" target="_blank">Çevre Rehberi</a></li>
+      </ul>
+    </div>
+    <div class="ft-col">
+      <h4>İletişim</h4>
+      <ul>
+        <li><a href="tel:+902123736666">+90 212 373 66 66</a></li>
+        <li><a href="tel:+902123736600">Fax: +90 212 373 66 00</a></li>
+        <li><a href="mailto:info@lasagradahotel.com">info@lasagradahotel.com</a></li>
+        <li><a href="#">Halaskargazi Cad. No:96, Osmanbey</a></li>
+        <li><a href="https://reservations.travelclick.com/99919" target="_blank">Online Rezervasyon</a></li>
+      </ul>
+    </div>
+  </div>
+  <div class="ft-bottom">
+    <span>© 2024 LaSagrada Hotel. Tüm hakları saklıdır.</span>
+    <span>Istanbul · Luxury · Design · Osmanbey</span>
+  </div>
+</footer>
+
+<script>
+// CURSOR
+const cur=document.getElementById('cur'),curR=document.getElementById('curR');
+if(window.matchMedia('(pointer:fine)').matches){
+  let tx=0,ty=0,rx=0,ry=0;
+  document.addEventListener('mousemove',e=>{
+    tx=e.clientX;ty=e.clientY;
+    cur.style.left=tx+'px';cur.style.top=ty+'px';
+  });
+  (function anim(){rx+=(tx-rx)*.14;ry+=(ty-ry)*.14;curR.style.left=rx+'px';curR.style.top=ry+'px';requestAnimationFrame(anim)})();
+  document.querySelectorAll('a,button,.r-card,.e-card,.d-item,.am-item').forEach(el=>{
+    el.addEventListener('mouseenter',()=>curR.classList.add('big'));
+    el.addEventListener('mouseleave',()=>curR.classList.remove('big'));
+  });
+}
+
+// NAV SCROLL
+const nav=document.getElementById('nav');
+window.addEventListener('scroll',()=>nav.classList.toggle('scrolled',scrollY>60),{passive:true});
+
+// HAMBURGER
+const ham=document.getElementById('ham'),mob=document.getElementById('mobileMenu');
+ham.addEventListener('click',()=>{
+  ham.classList.toggle('open');mob.classList.toggle('open');
+  document.body.style.overflow=mob.classList.contains('open')?'hidden':'';
+});
+mob.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{
+  ham.classList.remove('open');mob.classList.remove('open');document.body.style.overflow='';
+}));
+
+// HERO ZOOM
+window.addEventListener('load',()=>document.getElementById('heroBg').classList.add('loaded'));
+
+// SCROLL REVEAL
+const io=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting){x.target.classList.add('on');io.unobserve(x.target);}})},{threshold:.1});
+document.querySelectorAll('.reveal').forEach(r=>io.observe(r));
+
+// DATE DEFAULTS
+const t=new Date(),t2=new Date(t);t2.setDate(t2.getDate()+1);
+const f=d=>d.toISOString().split('T')[0];
+document.getElementById('ci').value=f(t);document.getElementById('co').value=f(t2);
+
+// GALLERY PAUSE
+const gs=document.getElementById('gsTrack');
+gs.addEventListener('mouseenter',()=>gs.style.animationPlayState='paused');
+gs.addEventListener('mouseleave',()=>gs.style.animationPlayState='running');
+</script>
+</body>
+</html>
